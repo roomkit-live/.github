@@ -1,78 +1,71 @@
 <h1 align="center">RoomKit</h1>
 
-<p align="center">Pure async Python library for multi-channel conversations.</p>
+<p align="center">Conversation engines, agent tools and applications in Python and Rust.</p>
 
-One abstraction — the **room** — to orchestrate messages across SMS, RCS, Email, WhatsApp, Messenger, Voice, WebSocket, HTTP webhooks, and AI channels.
+<p align="center">
+  <a href="https://www.roomkit.live/">Website</a> ·
+  <a href="https://www.roomkit.live/docs/">Documentation</a> ·
+  <a href="https://roomkit-live.github.io/roomkit-models/">Model catalogue</a>
+</p>
 
-```
-Inbound ──► Hook pipeline ──► Store ──► Broadcast to all channels
-                                             │
-        ┌──────────┬──────────┬────────┬─────┼─────┬────────┬────────┬────────┐
-        ▼          ▼          ▼        ▼     ▼     ▼        ▼        ▼        ▼
-     SMS/RCS   WhatsApp    Email    Teams  Msgr   Voice     WS       AI    Webhook
-```
+Build applications where people, AI agents and communication channels share a
+conversation. The **room** brings their messages into one timeline, with hooks,
+tools and routing to coordinate what happens next.
 
-## Repositories
+Use a RoomKit application, build on the Python or Rust engine, or choose the
+components your own application needs.
 
-| Repo | Description |
-|---|---|
-| [**roomkit**](https://github.com/roomkit-live/roomkit) | Python library — `pip install roomkit` |
-| [**roomkit-docs**](https://github.com/roomkit-live/roomkit-docs) | Technical documentation (MkDocs) |
-| [**roomkit-website**](https://github.com/roomkit-live/roomkit-website) | Landing page — [roomkit.live](https://www.roomkit.live) |
-| [**roomkit-ui**](https://github.com/roomkit-live/roomkit-ui) | Desktop voice assistant (PySide6) |
-| [**roomkit-specs**](https://github.com/roomkit-live/roomkit-specs) | Protocol specs and RFCs |
-| [**roomkit-skills**](https://github.com/roomkit-live/roomkit-skills) | Agent skills for roomkit |
-| [**roomkit-sandbox**](https://github.com/roomkit-live/roomkit-sandbox) | Container-based sandbox executor — sandboxed command execution via RTK |
-| [**roomkit-graph**](https://github.com/roomkit-live/roomkit-graph) | Workflow graph engine — define multi-step workflows as directed graphs |
+## Applications
 
-## Quick Start
+| Project | What it does |
+| --- | --- |
+| [**RoomKit Code**](https://github.com/roomkit-live/roomkit-code) | A Rust coding assistant for the terminal. Explore, plan, edit and test projects with your choice of provider, local history and configurable permissions. |
+| [**RoomKit UI**](https://github.com/roomkit-live/roomkit-ui) | A desktop assistant for text, images and live voice, built with Python and PySide6. |
 
-```bash
-pip install roomkit
-```
+<a href="https://www.roomkit.live/code/">
+  <img src="https://raw.githubusercontent.com/roomkit-live/roomkit-code/067bb41175b6f39aa28470b5834f2552cfe4486c/assets/screenshot.png" width="960" alt="RoomKit Code running tests and completing a plan in a demonstration project">
+</a>
 
-```python
-import asyncio
-from roomkit import (
-    ChannelCategory, InboundMessage, MockAIProvider,
-    RoomKit, TextContent, WebSocketChannel,
-)
-from roomkit.channels.ai import AIChannel
+RoomKit Code brings together the Rust engine, shared tools and terminal interface.
+[Explore Code](https://www.roomkit.live/code/) or
+[read its user guide](https://github.com/roomkit-live/roomkit-code/blob/main/USER_GUIDE.md).
 
-async def main():
-    kit = RoomKit()
+## Conversation engines
 
-    # A customer on WebSocket, a support agent on another, and an AI assistant
-    kit.register_channel(WebSocketChannel("customer-ws"))
-    kit.register_channel(WebSocketChannel("agent-ws"))
-    kit.register_channel(AIChannel("assistant", provider=MockAIProvider(
-        responses=["I found order #1234 — it shipped yesterday and is expected tomorrow."]
-    )))
+| Project | Start here |
+| --- | --- |
+| [**roomkit**](https://github.com/roomkit-live/roomkit) | The async Python framework for conversations across messaging, voice, web and AI channels. Install with `pip install roomkit`. |
+| [**roomkit-rs**](https://github.com/roomkit-live/roomkit-rs) | The Rust implementation, with a deterministic core, async runtime, storage and provider adapters. Follow its README for pinned Git dependencies. |
 
-    # One room bridges all three
-    await kit.create_room(room_id="support-42")
-    await kit.attach_channel("support-42", "customer-ws")
-    await kit.attach_channel("support-42", "agent-ws")
-    await kit.attach_channel("support-42", "assistant", category=ChannelCategory.INTELLIGENCE)
+The implementations are developed against shared
+[protocol specifications and conformance scenarios](https://github.com/roomkit-live/roomkit-specs).
+Their READMEs and the [documentation](https://www.roomkit.live/docs/) provide
+setup instructions and runnable examples.
 
-    # Customer sends a message → stored, broadcast to agent, AI responds
-    await kit.process_inbound(InboundMessage(
-        channel_id="customer-ws",
-        sender_id="customer-1",
-        content=TextContent(body="Where is my order #1234?"),
-    ))
+## Reusable components
 
-    # Unified conversation timeline across all channels
-    for event in await kit.store.list_events("support-42"):
-        print(f"[{event.source.channel_id}] {event.content.body}")
-    # [customer-ws] Where is my order #1234?
-    # [assistant]   I found order #1234 — it shipped yesterday and is expected tomorrow.
+| Project | Purpose |
+| --- | --- |
+| [**roomkit-tools**](https://github.com/roomkit-live/roomkit-tools) | Individually selectable agent tools in Rust, with Python bindings and optional RoomKit adapters. |
+| [**roomkit-tui**](https://github.com/roomkit-live/roomkit-tui) | An embeddable terminal interface for AI conversations, with a RoomKit adapter. |
+| [**roomkit-auth**](https://github.com/roomkit-live/roomkit-auth) | ChatGPT sign-in, credential storage and token renewal for local Rust applications. |
+| [**roomkit-models**](https://github.com/roomkit-live/roomkit-models) | A chat model catalogue with a searchable browser and a static JSON API, maintained independently of engine releases. |
+| [**roomkit-graph**](https://github.com/roomkit-live/roomkit-graph) | A Python workflow engine with serializable graphs, conditional routing, pause and resume. |
+| [**roomkit-sandbox**](https://github.com/roomkit-live/roomkit-sandbox) | Command execution in containers or VMs through Docker, Kubernetes and SmolBSD backends. |
 
-asyncio.run(main())
-```
+Choose components independently. Each repository documents its own supported
+platforms, installation options and integration boundaries.
 
-## Links
+## Learn and contribute
 
-- [Website](https://www.roomkit.live)
-- [Documentation](https://www.roomkit.live/docs/)
-- [PyPI](https://pypi.org/project/roomkit/)
+- [**Documentation**](https://www.roomkit.live/docs/) — guides and API reference;
+  [documentation sources](https://github.com/roomkit-live/roomkit-docs).
+- [**RoomKit Skills**](https://github.com/roomkit-live/roomkit-skills) — skills for
+  AI coding assistants building applications with the Python framework.
+- [**Protocol specifications**](https://github.com/roomkit-live/roomkit-specs) —
+  RFCs, schemas and shared conformance scenarios.
+- [**Website sources**](https://github.com/roomkit-live/roomkit-website) — the
+  project website and application overviews.
+
+Start with the README and contribution guidance of the repository you want to
+work on. Use its issues for bug reports and proposals.
