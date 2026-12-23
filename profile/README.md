@@ -13,22 +13,29 @@ conversation. The **room** brings their messages into one timeline, with hooks,
 tools and routing to coordinate what happens next.
 
 Use a RoomKit application, build on the Python or Rust engine, or choose the
-components your own application needs.
+components your own application needs. Run them on local models, cloud models or
+a mix of both. Every project is MIT licensed.
+
+<a href="https://www.roomkit.live/">
+  <img src="https://raw.githubusercontent.com/roomkit-live/.github/main/profile/roomkit-ecosystem.png" width="960" alt="The RoomKit ecosystem. RoomKit Assistant sits on the framework and connects to RoomKit OSKV over MCP and to RoomKit Code over ACP. The framework has four parts: engine, tools, providers and interfaces. Local and cloud models plug into the providers.">
+</a>
 
 ## Applications
 
 | Project | What it does |
 | --- | --- |
-| [**RoomKit Code**](https://github.com/roomkit-live/roomkit-code) | A Rust coding assistant for the terminal. Explore, plan, edit and test projects with your choice of provider, local history and configurable permissions. |
-| [**RoomKit UI**](https://github.com/roomkit-live/roomkit-ui) | A desktop assistant for text, images and live voice, built with Python and PySide6. |
+| [**RoomKit Assistant**](https://github.com/roomkit-live/roomkit-assistant) | A desktop assistant for text, images and live voice, built with Python and PySide6. It can delegate coding tasks to RoomKit Code and use tools from MCP servers. Formerly RoomKit UI. |
+| [**RoomKit Code**](https://github.com/roomkit-live/roomkit-code) | A Rust coding assistant for the terminal and the desktop. Explore, plan, edit and test projects with your choice of provider, local history and configurable permissions. |
+| [**RoomKit OSKV**](https://github.com/roomkit-live/roomkit-oskv) | Computer use by voice or text, in Rust. It reads the screen, moves the mouse and types, and shows each gesture for approval by default. Download it for Mac, or build the preview from source on Linux and Windows. |
 
 <a href="https://www.roomkit.live/code/">
   <img src="https://raw.githubusercontent.com/roomkit-live/roomkit-code/067bb41175b6f39aa28470b5834f2552cfe4486c/assets/screenshot.png" width="960" alt="RoomKit Code running tests and completing a plan in a demonstration project">
 </a>
 
-RoomKit Code brings together the Rust engine, shared tools and terminal interface.
-[Explore Code](https://www.roomkit.live/code/) or
-[read its user guide](https://github.com/roomkit-live/roomkit-code/blob/main/USER_GUIDE.md).
+RoomKit Code brings together the Rust engine, shared tools, and the terminal and
+desktop interfaces. Explore [Assistant](https://www.roomkit.live/assistant/),
+[Code](https://www.roomkit.live/code/) and [OSKV](https://www.roomkit.live/oskv/)
+on the website.
 
 ## Conversation engines
 
@@ -47,8 +54,11 @@ setup instructions and runnable examples.
 | Project | Purpose |
 | --- | --- |
 | [**roomkit-tools**](https://github.com/roomkit-live/roomkit-tools) | Individually selectable agent tools in Rust, with Python bindings and optional RoomKit adapters. |
+| [**roomkit-providers**](https://github.com/roomkit-live/roomkit-providers) | AI, messaging, voice and video providers in Rust, local and cloud, with a Python package. |
 | [**roomkit-tui**](https://github.com/roomkit-live/roomkit-tui) | An embeddable terminal interface for AI conversations, with a RoomKit adapter. |
-| [**roomkit-auth**](https://github.com/roomkit-live/roomkit-auth) | ChatGPT sign-in, credential storage and token renewal for local Rust applications. |
+| [**roomkit-gui**](https://github.com/roomkit-live/roomkit-gui) | An embeddable desktop conversation window for Rust applications, built with Rune. |
+| [**roomkit-devices**](https://github.com/roomkit-live/roomkit-devices) | Desktop audio capture, virtual microphone and virtual camera for Rust and Python applications on macOS, Linux and Windows. |
+| [**roomkit-auth**](https://github.com/roomkit-live/roomkit-auth) | ChatGPT and Google sign-in, credential storage and token renewal for local Rust applications. |
 | [**roomkit-models**](https://github.com/roomkit-live/roomkit-models) | A chat model catalogue with a searchable browser and a static JSON API, maintained independently of engine releases. |
 | [**roomkit-graph**](https://github.com/roomkit-live/roomkit-graph) | A Python workflow engine with serializable graphs, conditional routing, pause and resume. |
 | [**roomkit-sandbox**](https://github.com/roomkit-live/roomkit-sandbox) | Command execution in containers or VMs through Docker, Kubernetes and SmolBSD backends. |
@@ -60,6 +70,8 @@ platforms, installation options and integration boundaries.
 
 - [**Documentation**](https://www.roomkit.live/docs/) — guides and API reference;
   [documentation sources](https://github.com/roomkit-live/roomkit-docs).
+- [**Examples**](https://github.com/roomkit-live/roomkit-examples) — runnable
+  Python and Rust programs by topic.
 - [**RoomKit Skills**](https://github.com/roomkit-live/roomkit-skills) — skills for
   AI coding assistants building applications with the Python framework.
 - [**Protocol specifications**](https://github.com/roomkit-live/roomkit-specs) —
